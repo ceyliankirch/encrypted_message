@@ -1,0 +1,34 @@
+def encode_message(message):
+    message = message.upper()
+    encoded = ""
+    for letter in message:
+        if 'A' <= letter <= 'Z':
+            number = ord(letter) - ord('A') + 1
+            encoded += f"{number:02}"
+    return encoded
+
+def decode_message(encoded):
+    message = ""
+    for i in range(0, len(encoded), 2):
+        number = int(encoded[i:i+2])
+        letter = chr(ord('A') + number - 1)
+        message += letter
+    return message
+
+def main():
+    print("=== Codeur/Décodeur AlphaNumérique ===")
+    choice = input("Tape '1' pour ENCODER un mot, '2' pour DÉCODER une chaîne : ")
+
+    if choice == '1':
+        word = input("Entrez un mot à encoder (lettres uniquement) : ")
+        result = encode_message(word)
+        print("Mot encodé :", result)
+    elif choice == '2':
+        code = input("Entrez une chaîne de chiffres à décoder (ex : 020104...) : ")
+        result = decode_message(code)
+        print("Message décodé :", result)
+    else:
+        print("Choix invalide. Relance le script et choisis 1 ou 2.")
+
+if __name__ == "__main__":
+    main()
